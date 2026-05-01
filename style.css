@@ -1,0 +1,435 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================
+   ROOT COLORS
+========================= */
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #bdbdbd;
+  --accent: #18c8f0;
+  --accent-2: #d9a7ff;
+  --gradient: linear-gradient(135deg, #18c8f0, #d9a7ff);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  background:
+    radial-gradient(circle at top right, rgba(24, 200, 240, 0.08), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(217, 167, 255, 0.06), transparent 30%),
+    #000;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  position: relative;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav.navbar {
+  width: 100%;
+  padding: clamp(14px, 2vw, 22px) 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: clamp(10px, 1.5vw, 16px) 5%;
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 25px rgba(24, 200, 240, 0.08);
+}
+
+/* LOGO */
+.logo {
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.logo:hover {
+  color: var(--accent);
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+}
+
+/* TALK */
+.talk {
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  font-weight: 500;
+  position: relative;
+}
+
+.talk::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+
+.talk:hover::after {
+  width: 100%;
+}
+
+/* BUTTON */
+.resume-btn {
+  padding: clamp(8px, 1vw, 12px) clamp(16px, 2vw, 28px);
+  border: none;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #000;
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(24, 200, 240, 0.25);
+}
+
+/* =========================
+   HERO
+========================= */
+#main {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(130px, 18vw, 220px) 5% 5%;
+  display: flex;
+  align-items: center;
+}
+
+#main h1 {
+  font-size: clamp(60px, 18vw, 350px);
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: clamp(-2px, -0.4vw, -8px);
+  text-transform: uppercase;
+  max-width: 100%;
+  background: linear-gradient(135deg, #ffffff, #d9a7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  margin-top: 25px;
+  max-width: 700px;
+  font-size: clamp(16px, 1.4vw, 22px);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* =========================
+   INTRO
+========================= */
+#intro {
+  width: 100%;
+  padding: clamp(40px, 6vw, 80px) 5%;
+}
+
+#intro p {
+  font-size: clamp(18px, 4vw, 54px);
+  line-height: 1.45;
+  color: #e9e9e9;
+  max-width: 95%;
+}
+
+/* LETTER */
+.letter {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   WORK
+========================= */
+#work {
+  width: 100%;
+  min-height: 100vh;
+  padding: 8% 5%;
+}
+
+#work h1 {
+  font-size: clamp(50px, 10vw, 140px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  margin-bottom: 6%;
+  letter-spacing: -3px;
+}
+
+#w1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 3vw, 50px);
+}
+
+#work1,
+#work2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  border-top: 1px solid var(--card-border);
+  padding-top: 25px;
+  cursor: pointer;
+}
+
+#work1 h2,
+#work2 h2 {
+  font-size: clamp(32px, 6vw, 90px);
+  transition: 0.4s ease;
+}
+
+#work img,
+#work1 img,
+#work2 img {
+  width: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  border: 1px solid rgba(24, 200, 240, 0.15);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+#work1:hover img,
+#work2:hover img {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px rgba(24, 200, 240, 0.15);
+}
+
+#work1:hover h2,
+#work2:hover h2 {
+  color: var(--accent);
+  transform: translateX(10px);
+}
+
+/* =========================
+   SERVICES
+========================= */
+#service {
+  min-height: 100vh;
+  padding: 8% 5%;
+}
+
+.service-h1 {
+  font-size: 55vh;
+  line-height: 0.9;
+  margin-bottom: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 30px;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(24, 200, 240, 0.25);
+}
+
+.service-card h2 {
+  font-size: clamp(22px, 2vw, 34px);
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* =========================
+   SKILLS
+========================= */
+#skills {
+  padding: 10% 0;
+}
+
+#skills1,
+#skills3 {
+  width: 100%;
+  text-align: left;
+  font-size: clamp(50px, 10vw, 150px);
+  line-height: 0.95;
+  font-weight: 700;
+  padding-inline: 5%;
+}
+
+#skills2 {
+  width: 100%;
+  text-align: right;
+  font-size: clamp(40px, 9vw, 150px);
+  line-height: 1;
+  font-weight: 700;
+  padding-inline: 5%;
+  margin: clamp(20px, 4vw, 60px) 0;
+}
+
+/* =========================
+   STRING
+========================= */
+#string {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 5% 0;
+}
+
+#string svg {
+  width: min(90%, 1200px);
+  height: auto;
+}
+
+/* =========================
+   FOOTER
+========================= */
+#footer {
+  padding: 8% 5%;
+  text-align: center;
+}
+
+#footer h1 {
+  font-size: clamp(32px, 7vw, 90px);
+  text-transform: uppercase;
+}
+
+#footer a {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: clamp(16px, 2vw, 28px);
+  color: var(--muted);
+  transition: 0.3s ease;
+}
+
+#footer a:hover {
+  color: var(--accent);
+}
+
+/* =========================
+   CURSOR
+========================= */
+#cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+  #w1,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #main {
+    min-height: auto;
+    padding-top: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .talk {
+    display: none;
+  }
+
+  #main {
+    padding-top: 140px;
+  }
+
+  #intro p {
+    line-height: 1.6;
+  }
+
+  #skills1,
+  #skills2,
+  #skills3 {
+    font-size: clamp(36px, 11vw, 70px);
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1rem;
+  }
+
+  .resume-btn {
+    padding: 7px 14px;
+    font-size: 0.72rem;
+  }
+
+  #main h1 {
+    font-size: clamp(46px, 15vw, 72px);
+  }
+
+  #intro p {
+    font-size: clamp(16px, 5vw, 22px);
+  }
+
+  #skills1,
+  #skills2,
+  #skills3 {
+    font-size: clamp(30px, 12vw, 55px);
+  }
+}
